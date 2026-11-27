@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correspondencia personal</title>
+
+    <style>
+        :root {
+            --green: #53664c;
+            --ink: #343a32;
+            --muted: #747b70;
+            --paper: #fffefa;
+            --line: #dce1d5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: system-ui, -apple-system, sans-serif;
+            background: radial-gradient(
+                ellipse at top,
+                #faf8ef,
+                transparent 65%
+            ), #e6ebe1;
+            min-height: 100svh;
+            padding: 24px 16px 40px;
+        }
+
+        main {
+            max-width: 590px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: var(--green);
+            padding: 10px 4px 20px;
+        }
+
+        header svg {
+            width: 21px;
+        }
+
+        header span:last-child {
+            margin-left: auto;
+            font-size: 11px;
+            letter-spacing: .08em;
+        }
+
+        section {
+            background: var(--paper);
+            border: 1px solid #e2e4d9;
+            border-radius: 22px;
+            padding: clamp(23px, 6vw, 42px);
+            box-shadow: 0 14px 55px #34433112;
+            animation: appear .55s ease both;
+        }
+
+        section[hidden] {
+            display: none;
+        }
+
+        h1, h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            color: #354333;
+            line-height: 1.2;
+            margin: 10px 0 18px;
+        }
+
+        h1 {
+            font-size: clamp(27px, 7vw, 36px);
+        }
+
+        h2 {
+            font-size: 27px;
+        }
+
+        p, li {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        p {
+            margin: 0 0 16px;
+        }
+
+        button {
+            font: inherit;
+            font-size: 14px;
+            width: 100%;
+            padding: 15px 18px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--green);
+            color: white;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #40543b;
+            transform: translateY(-1px);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #adbd9f;
+            outline-offset: 3px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .small {
+            font-size: 12px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #edf0e8;
+            color: #68775e;
+            border-radius: 30px;
+            padding: 7px 13px;
+            font-size: 12px;
+            margin: 5px 0 14px;
+        }
+
+        .art {
+            width: 100%;
+            max-width: 320px;
+            display: block;
+            margin: 0 auto 12px;
+        }
+
+        .letter {
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .letter h2 {
+            font-size: 21px;
+            text-align: center;
+            letter-spacing: .035em;
+        }
+
+        .date {
+            text-align: right;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--line);
+            margin: 18px 0;
+        }
+
+        .letter ol {
+            padding-left: 22px;
+            margin: 12px 0 20px;
+        }
+
+        .letter li {
+            padding-left: 5px;
+            margin: 8px 0;
+        }
+
+        .signature {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-style: italic;
+            color: var(--green);
+            margin: 0;
+        }
+
+        .stamp {
+            width: 154px;
+            border: 2px solid #819173;
+            border-radius: 3px;
+            color: #64785a;
+            text-align: center;
+            transform: rotate(-8deg);
+            padding: 8px;
+            margin: 12px 3px 20px auto;
+            font-size: 9px;
+            letter-spacing: .08em;
+            animation: stamp .4s .35s both;
+        }
+
+        .stamp strong {
+            display: block;
+            font-size: 15px;
+            letter-spacing: .06em;
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .dots i {
+            width: 7px;
+            height: 7px;
+            border-radius: 20px;
+            background: #cbd3c4;
+            transition: width .3s;
+        }
+
+        .dots i.active {
+            width: 23px;
+            background: #64785a;
+        }
+
+        .plain {
+            background: transparent;
+            color: var(--green);
+            box-shadow: none;
+        }
+
+        .plain:hover {
+            background: #edf0e8;
+        }
+
+        .flower {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: bloom .8s both;
+        }
+
+        .flower:nth-child(2n) {
+            animation-delay: .18s;
+        }
+
+        .flower:nth-child(3n) {
+            animation-delay: .36s;
+        }
+
+        .envelope {
+            animation: float 3.4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .ending {
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: var(--green);
+            font-size: 21px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .postscript {
+            font-size: 12px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes stamp {
+            from {
+                opacity: 0;
+                transform: rotate(-8deg) scale(1.4);
+            }
+            to {
+                opacity: 1;
+                transform: rotate(-8deg) scale(1);
+            }
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes bloom {
+            from {
+                opacity: 0;
+                transform: scale(.25);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <header>
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <rect x="3" y="5" width="18"
+                  height="14" rx="2"/>
+
+            <path d="m3 7 9 7 9-7"/>
+        </svg>
+
+        Correspondencia personal
+
+        <span>PRIVADO</span>
+    </header>
+
+
+    <!-- ========================================
+         PANTALLA 1: NOTIFICACIÓN
+    ========================================= -->
+
+    <section id="screen0" class="center">
+
+        <svg class="art"
+             viewBox="0 0 320 205"
+             aria-hidden="true">
+
+            <ellipse cx="160" cy="184"
+                     rx="93" ry="9"
+                     fill="#6b745d" opacity=".09"/>
+
+            <g class="envelope">
+
+                <g transform="rotate(-9 160 103)">
+
+                    <rect x="95" y="21"
+                          width="135" height="142"
+                          rx="3" fill="#dddcca"/>
+
+                    <rect x="89" y="16"
+                          width="135" height="142"
+                          rx="3" fill="#fffefa"
+                          stroke="#dedfd4"/>
+
+                    <path d="M107 50h65
+                             M107 64h98
+                             M107 73h85
+                             M107 82h93"
+                          stroke="#a6ae9c"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+
+                    <text x="155" y="38"
+                          font-size="8"
+                          text-anchor="middle"
+                          fill="#53634c"
+                          font-family="Georgia">
+                        OFICIO N.º 001
+                    </text>
+
+                </g>
+
+                <rect x="65" y="86"
+                      width="190" height="99"
+                      rx="5" fill="#a4af96"/>
+
+                <path d="M65 87L160 151L255 87"
+                      fill="#bac4ac"/>
+
+                <path d="M65 184L136 129L160 151
+                         L185 129L255 184"
+                      fill="#c4cdb9"/>
+
+                <circle cx="160" cy="148"
+                        r="15" fill="#7b896c"/>
+
+                <path d="M160 155
+                         C143 144 156 137 160 145
+                         C164 137 177 144 160 155"
+                      fill="#f6f0df"/>
+
+            </g>
+
+            <g fill="none"
+               stroke="#8c9c7d"
+               stroke-width="1.4">
+
+                <path d="M265 165Q291 125 280 84
+                         M280 100Q260 93 265 82
+                         Q284 88 280 100
+                         M282 116Q300 106 298 96
+                         Q282 98 282 116
+                         M279 133Q260 125 263 113
+                         Q279 119 279 133
+                         M49 154Q27 118 45 91
+                         M39 125Q17 121 20 105
+                         Q39 107 39 125
+                         M38 138Q57 131 57 116
+                         Q40 121 38 138"/>
+
+            </g>
+
+        </svg>
+
+        <h1 tabindex="-1">
+            Estimada señorita secretaria
+        </h1>
+
+        <p class="muted">
+            Tiene un oficio pendiente de revisión.
+        </p>
+
+        <span class="tag">
+            Documento de carácter personal
+        </span>
+
+        <button onclick="show(1)">
+            Abrir documento &nbsp; →
+        </button>
+
+    </section>
+
+
+    <!-- ========================================
+         PANTALLA 2: OFICIO
+    ========================================= -->
+
+    <section id="screen1" class="letter" hidden>
+
+        <h2 tabindex="-1">
+            OFICIO N.º 001-2026
+        </h2>
+
+        <hr>
+
+        <p class="date">
+            Quito, 27 de noviembre de 2026
+        </p>
+
+        <p>
+            Para: Mi amor, la más guapa.<br>
+            De: Su novio.<br>
+            Asunto: Novedades de nuestra primera semana.
+        </p>
+
+        <p>
+            Por medio de la presente, me permito informar
+            a usted que, al cumplirse nuestra primera semana
+            oficial de noviazgo, se han registrado las
+            siguientes novedades:
+        </p>
+
+        <ol>
+            <li>
+                Un incremento considerable de sonrisas
+                durante el día.
+            </li>
+
+            <li>
+                Una notable disminución del caos mental
+                cada vez que estoy en su compañía.
+            </li>
+
+            <li>
+                Una constante ilusión por volver a verla.
+            </li>
+
+            <li>
+                Un aumento progresivo de las ganas de
+                abrazarla, besarla, consentirla y molestarla.
+            </li>
+        </ol>
+
+        <p>
+            Cabe mencionar que dichas novedades vienen
+            presentándose desde antes de la fecha de inicio
+            oficial de nuestra relación y que, hasta el
+            momento, todas han resultado sumamente favorables.
+        </p>
+
+        <p>
+            Por lo expuesto, me permito agradecerle por lo
+            bien que me hace y comunicarle que su novio
+            se encuentra muy feliz de estar con usted.
+        </p>
+
+        <p>Atentamente,</p>
+
+        <div class="signature">
+            Alex
+        </div>
+
+        <div class="muted small">
+            Su novio.
+        </div>
+
+        <div class="stamp">
+            ESTADO DEL REMITENTE
+            <strong>ENAMORADO</strong>
+        </div>
+
+        <button onclick="show(2)">
+            ✓ &nbsp; Confirmar recepción
+        </button>
+
+    </section>
+
+
+    <!-- ========================================
+         PANTALLA 3: DEDICATORIA
+    ========================================= -->
+
+    <section id="screen2" hidden>
+
+        <div class="center small muted">
+            ✓ &nbsp; Documento recibido
+        </div>
+
+        <!-- Ramo de flores -->
+
+        <svg class="art"
+             viewBox="0 0 300 185"
+             aria-hidden="true">
+
+            <circle cx="150" cy="84"
+                    r="72" fill="#eff1e9"/>
+
+            <defs>
+
+                <g id="fl">
+
+                    <path d="M0 0Q-10 44 0 110"
+                          stroke="#899c7d"
+                          stroke-width="1.8"
+                          fill="none"/>
+
+                    <path d="M-3 58Q-29 51 -24 35
+                             Q-5 39 -3 58
+                             M-1 76Q23 65 21 53
+                             Q3 57 -1 76"
+                          fill="#a9b99c"/>
+
+                    <g fill="#f7ecd6"
+                       stroke="#d0c2a6"
+                       stroke-width=".6">
+
+                        <ellipse cy="-8" rx="6" ry="10"/>
+
+                        <ellipse cy="-8" rx="6" ry="10"
+                                 transform="rotate(72)"/>
+
+                        <ellipse cy="-8" rx="6" ry="10"
+                                 transform="rotate(144)"/>
+
+                        <ellipse cy="-8" rx="6" ry="10"
+                                 transform="rotate(216)"/>
+
+                        <ellipse cy="-8" rx="6" ry="10"
+                                 transform="rotate(288)"/>
+
+                    </g>
+
+                    <circle r="5" fill="#c1a36c"/>
+
+                </g>
+
+            </defs>
+
+            <g transform="translate(150 155)">
+
+                <g transform="rotate(-34)">
+                    <use href="#fl" y="-110"
+                         class="flower"/>
+                </g>
+
+                <g transform="rotate(-22)">
+                    <use href="#fl" y="-124"
+                         class="flower"/>
+                </g>
+
+                <g transform="rotate(-10)">
+                    <use href="#fl" y="-105"
+                         class="flower"/>
+                </g>
+
+                <g>
+                    <use href="#fl" y="-135"
+                         class="flower"/>
+                </g>
+
+                <g transform="rotate(13)">
+                    <use href="#fl" y="-112"
+                         class="flower"/>
+                </g>
+
+                <g transform="rotate(26)">
+                    <use href="#fl" y="-125"
+                         class="flower"/>
+                </g>
+
+                <g transform="rotate(37)">
+                    <use href="#fl" y="-103"
+                         class="flower"/>
+                </g>
+
+            </g>
+
+            <path d="M110 105L150 178L190 105L150 121Z"
+                  fill="#d9cfb8" opacity=".85"/>
+
+            <path d="M150 151Q115 130 127 145
+                     Q140 158 150 151
+                     Q180 130 173 144
+                     Q162 158 150 151
+                     L167 169
+                     M150 151L136 170"
+                  fill="none"
+                  stroke="#a78868"
+                  stroke-width="2.5"/>
+
+        </svg>
+
+        <h1 class="center" tabindex="-1">
+            Mi amor bonita...
+        </h1>
+
+        <p>
+            Qué bonito es tenerte en mi vida. No sé si
+            alcanzas a imaginar lo bien que me haces.
+            Con todo el lío que suelo tener en mi cabeza,
+            estar contigo me da una tranquilidad que
+            disfruto muchísimo.
+        </p>
+
+        <p>
+            Eres uno de los motivos por los que sonrío
+            durante el día y por los que me hace ilusión
+            que llegue el siguiente, simplemente porque
+            tengo ganas de verte.
+        </p>
+
+        <p>
+            Y es que no solo eres guapísima, mi amor.
+            Eres una mujer increíble, una buena amiga,
+            una linda mamá y una persona a la que admiro
+            muchísimo. Me encanta conocerte, descubrir
+            esas pequeñas cosas de ti y darme cuenta de
+            lo mucho que me gustas, en todos los sentidos.
+        </p>
+
+        <p>
+            Me hace feliz poder decirte mi amor,
+            tenerte cerquita, abrazarte, hacerte reír
+            y saber que eres mi novia.
+        </p>
+
+        <p>
+            Hoy cumplimos nuestra primera semanita y
+            quería hacerte algo distinto. No por cumplir
+            una fecha, sino porque me nació hacerlo,
+            porque me gusta tener detalles contigo
+            y porque quiero que sepas lo querida que eres.
+        </p>
+
+        <p>
+            Te quiero demasiado, mi vida hermosa.
+            Y créeme que a veces me quedo corto
+            con esas dos palabras.
+        </p>
+
+        <hr>
+
+        <p class="ending">
+            Feliz semanita, mi amor, la más guapa.
+        </p>
+
+        <p class="postscript">
+            P. D.: Quedan pendientes los besitos
+            de confirmación de recepción.
+        </p>
+
+        <button class="plain" onclick="show(0)">
+            ↶ &nbsp; Volver al inicio
+        </button>
+
+    </section>
+
+
+    <!-- Indicadores de navegación -->
+
+    <div class="dots" aria-hidden="true">
+        <i class="active"></i>
+        <i></i>
+        <i></i>
+    </div>
+
+</main>
+
+
+<!-- ========================================
+     JAVASCRIPT: CAMBIO DE PANTALLAS
+========================================= -->
+
+<script>
+
+    function show(n) {
+
+        for (let i = 0; i < 3; i++) {
+
+            document.getElementById("screen" + i).hidden =
+                i !== n;
+
+            document.querySelectorAll(".dots i")[i]
+                .classList.toggle("active", i === n);
+
+        }
+
+        window.scrollTo(0, 0);
+
+        document.querySelector(
+            "#screen" + n + " h1, #screen" + n + " h2"
+        ).focus({
+            preventScroll: true
+        });
+
+    }
+
+</script>
+
+</body>
+</html>
